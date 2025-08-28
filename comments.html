@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="stylesheet" href="./comments.css" />
+    <script type="text/babel">
+    const Comment = () => {
+        const [comments, setComments] = React.useState([])
+        const [name, setName] = React.useState("")
+        const [email, setEmail] = React.useState("")
+        const [body, setBody] = React.useState("")
+
+
+        const fakeTime = () => {
+            const time = ["1 giờ trước", "1 ngày trước", "2 giờ trước", "3 ngày trước"]
+            return time[Math.floor(Math.random() * time.length)]
+        }
+
+        React.useEffect(() => {
+            fetch("https://jsonplaceholder.typicode.com/comments?postId=1")
+                .then((res) => res.json())
+                .then((data) => {
+                    const newData = data.map(c => ({ ...c, time: fakeTime() }))
+                    setComments(newData)
+                })
+        }, [])
+
+        function handleName(event) {
+            setName(event.target.value)
+        }   
+
+        function handleEmail(event) {
+            setEmail(event.target.value)
+        }
+
+        function handleBody(event) {
+            setBody(event.target.value)
+        }
+
+        const handleSubmit = (event) => {
+            event.preventDefault()
+            const newComment = { 
+                id: Date.now(), 
+                name, 
+                email, 
+                body, 
+                time: fakeTime() 
+            }
+            setComments([newComment, ...comments])
+            setName("")
+            setEmail("")
+            setBody("")
+        }
+
+        return (
+            <div className="container">
+                <form className="form-card" onSubmit={handleSubmit} aria-label="Thêm bình luận">
+                    <div>
+                        <label htmlFor="name">Name</label>
+                        <input id="name" value={name} onChange={handleName}  placeholder="Tên của bạn" />
+                    </div>
+
+                    <div>
+                        <label htmlFor="email">Email</label>
+                        <input id="email" value={email} onChange={handleEmail} placeholder="you@mail.com" />
+                    </div>
+
+                    <div>
+                        <label htmlFor="body">Comment</label>
+                        <textarea id="body" value={body} onChange={handleBody} placeholder="Viết bình luận..." />
+                    </div>
+
+                    <div>
+                        <button 
+                          type="button" 
+                          className="btn secondary" 
+                          onClick={() => {
+                              setName("")
+                              setEmail("")
+                              setBody("")
+                          }}
+                        >
+                            Clear
+                        </button>
+                        <button type="submit" className="btn">Add Comment</button>
+                    </div>
+                </form>
+               
+                <div className="comments-box">
+                        {comments.map(c => (
+                            <div className="comment" key={c.id}>
+                                <img className="avatar"
+                                    src={`https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=random`}
+                                    alt={`${c.name} avatar`}
+                                />
+                                <div className="content">
+                                    <div className="name">
+                                        <strong>{c.name}</strong> <br />
+                                        <small>{c.email} - </small> <br />
+                                    </div>
+                                    <div className="body-comment">
+                                        <p>{c.body}</p>
+                                    </div>
+                                    <div className="time">
+                                        <span>{c.time}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                </div>
+            </div>
+        )
+    }
+
+    const app = <Comment />
+    const root = ReactDOM.createRoot(document.getElementById("root"))
+    root.render(app)
+</script>
+</body>
+</html>

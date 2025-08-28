@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+
+        let uniqueId = 0
+        function Todo() {
+            const [input, setInput] = React.useState("")
+            const [todos, setTodos] = React.useState([])
+            
+
+            function handleInputChange(event) {
+                setInput(event.target.value)
+            }
+
+            function handleSubmit(event) {
+                event.preventDefault()
+                if(input.trim()) {
+                    setTodos([...todos, {id: ++uniqueId, text: input, complete: false}])
+                    setInput("")
+                }
+                
+            }
+
+            function toggleChecked(id) {
+                setTodos(
+                    todos.map(todo =>
+                        todo.id === id ? { ...todo, complete: !todo.complete } : todo
+                    )
+                );
+            }
+
+            let total = todos.length
+            let completeTask = todos.filter(todo => todo.complete).length
+            let remainTask = todos.length - completeTask
+
+            console.log("Tasks:", todos)
+            return (
+                <div>
+                    <h1>
+                        {todos.length === 0 ? "Chưa có task nào. Hãy thêm task đầu tiên!" : 
+                            `Tổng: ${total} task(s), Hoàn thành: ${completeTask} task(s), Còn lại: ${remainTask} task(s)`
+                        }    
+                    </h1>
+                    <form onSubmit={handleSubmit}>
+                        <input 
+                            placeholder="Nhập task mới..."
+                            value={input}
+                            onChange={handleInputChange}
+                        />
+                        <button type="submit">Thêm</button>
+                    </form>
+
+                    <ul>
+                        {todos.map((todo) => 
+                            <li key={todo.id}>
+                                <input 
+                                    type="checkbox" 
+                                    checked={todo.complete}
+                                    onChange={() => toggleChecked(todo.id)}
+                                /> 
+                                {todo.text}
+                            </li>
+                        )}
+                    </ul>
+                </div>
+            )
+        }
+
+        const app = <>
+            <Todo />
+        </>
+
+        const root = ReactDOM.createRoot(document.getElementById("root"))
+        root.render(app)
+    </script>
+</body>
+</html>

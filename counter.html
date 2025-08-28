@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100vh;  
+        }
+
+        h3 {
+            color: gray;
+        }
+
+        .container h1,
+        .container p, 
+        .container button{
+            padding: 10px 20px;
+        }
+    </style>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+        
+        function Counter() {
+            const [count, setCount] = React.useState(0);
+        
+        
+            const increment = () => setCount(count + 1);
+            const decrement = () => setCount(count - 1);
+            const reset =  () => setCount(0)
+
+            return (
+                <div className="container">
+                    <h1 style={{color: count > 0 ? "green" : count < 0 ? 'red' : 'gray'}}>{count}</h1>
+                    <p>{count > 0 ? "Dương" : count < 0 ? "Âm" : "Bằng không"}</p>
+                    <button onClick={increment}>Tăng (+1)</button>
+                    <button onClick={reset}>Reset(0)</button>
+                    <button onClick={decrement}>Giảm (-1)</button>
+                </div>
+            )
+        }
+
+        const app = (
+            <>
+                <Counter />
+            </>
+        )
+
+        const root = ReactDOM.createRoot(document.getElementById("root"))
+        root.render(app)
+    </script>
+</body>
+</html>
